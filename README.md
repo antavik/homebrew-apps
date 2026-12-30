@@ -4,20 +4,35 @@ Homebrew tap for antavik's applications.
 
 ## Apps
 
-| App | Install |
-|-----|---------|
-| [glinet-cli](https://github.com/antavik/glinet-cli) | `brew install antavik/apps/glinet-cli` |
+### Formulas
 
-Using the full name trusts only the formula, not the whole tap.
+| App | Description | Platforms | Install |
+|-----|-------------|-----------|---------|
+| [dash-cli](https://github.com/antavik/dash-cli) | Search Dash documentation from the shell or as an MCP server | macOS, Linux | `brew install antavik/apps/dash-cli` |
+| [ek-cli](https://github.com/antavik/ek-cli) | Manage macOS Calendar events and Reminders from scripts and AI agents | macOS 15 Sequoia or later | `brew install antavik/apps/ek-cli` |
+| [glinet-cli](https://github.com/antavik/glinet-cli) | Command-line interface for GL.iNet routers | macOS, Linux | `brew install antavik/apps/glinet-cli` |
+
+### Casks
+
+| App | Description | Platforms | Install |
+|-----|-------------|-----------|---------|
+| [Leap Widget](https://github.com/antavik/Leap-widget) | Calendar month widget for the Desktop and Notification Center | macOS 14 Sonoma or later | `brew install --cask antavik/apps/leap-widget` |
+
+Using the full name trusts only that formula or cask, not the whole tap.
 
 ## How it works
 
-Formulas in `Formula/` are generated and pushed automatically by each app's
-release workflow. For glinet-cli, the
-[release workflow](https://github.com/antavik/glinet-cli/actions/workflows/release.yml)
-updates `Formula/glinet-cli.rb` after every release: prebuilt binaries for
-macOS and Linux (arm64/amd64) with SHA-256 checksums taken from the release's
-`checksums.txt`. Do not edit generated formulas by hand — changes are
-overwritten on the next release.
+Each app's release process updates its own file in this tap, including the
+version and SHA-256 checksums:
 
-Casks for GUI apps can live in `Casks/` (none yet).
+| File | Updated by | What a release rewrites |
+|------|------------|-------------------------|
+| `Formula/dash-cli.rb` | [release workflow](https://github.com/antavik/dash-cli/actions/workflows/release.yml) | Whole file |
+| `Formula/glinet-cli.rb` | [release workflow](https://github.com/antavik/glinet-cli/actions/workflows/release.yml) | Whole file |
+| `Formula/ek-cli.rb` | `dist.sh` in the ek-cli repository | `url`, `version` and `sha256` lines |
+| `Casks/leap-widget.rb` | `scripts/release.sh` in the Leap-widget repository | `version` and `sha256` lines |
+
+Do not edit the generated `dash-cli` and `glinet-cli` formulas by hand: changes
+are overwritten on the next release. For `ek-cli` and `leap-widget`, the source
+of truth is the copy in the app's repository. Make other changes there first,
+then copy them to this tap by hand.
